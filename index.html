@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Ranju Choudhary Skin Clinic & Dr Ravikant Nirankari Child Specialist Clinic | Saharanpur</title>
+    <meta name="description" content="Premium skin and child care clinic in Saharanpur. Dr Ranju Choudhary (Skin Specialist) & Dr Ravikant Nirankari (Child Specialist). Book appointments online.">
+    <meta name="keywords" content="skin clinic, child specialist, dermatologist, pediatrician, Saharanpur, Dr Ranju Choudhary, Dr Ravikant Nirankari">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5fb4;
+            --primary-dark: #0d3b7a;
+            --primary-light: #e8f0fe;
+            --accent: #00a86b;
+            --accent-light: #e6f7f1;
+            --text-dark: #1a1a2e;
+            --text-medium: #4a4a5a;
+            --text-light: #6b6b7b;
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-warm: #fdfbf7;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-white);
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .top-bar-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 8px;
+        }
+        .top-bar-left { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+        .top-bar-item { display: flex; align-items: center; gap: 6px; opacity: 0.9; }
+        .top-bar-item i { font-size: 12px; }
+        .top-bar-right { display: flex; gap: 12px; }
+        .top-bar-social {
+            color: white; opacity: 0.8; transition: var(--transition); text-decoration: none;
+        }
+        .top-bar-social:hover { opacity: 1; transform: translateY(-2px); }
+
+        /* Header */
+        .header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); transition: var(--transition);
+        }
+        .header.scrolled { box-shadow: var(--shadow-md); }
+        .header-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center; height: 80px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px; text-decoration: none;
+        }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 20px; flex-shrink: 0;
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title { font-size: 18px; font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
+        .logo-subtitle { font-size: 11px; color: var(--text-light); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        .nav-desktop { display: flex; gap: 32px; align-items: center; }
+        .nav-link {
+            text-decoration: none; color: var(--text-medium); font-weight: 500; font-size: 14px;
+            transition: var(--transition); position: relative; padding: 4px 0;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition); border-radius: 2px;
+        }
+        .nav-link:hover { color: var(--primary); }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 50px; font-weight: 600; font-size: 14px;
+            text-decoration: none; transition: var(--transition); cursor: pointer; border: none; outline: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; box-shadow: 0 4px 15px rgba(26, 95, 180, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26, 95, 180, 0.4); }
+        .btn-outline {
+            background: transparent; color: var(--primary); border: 2px solid var(--primary);
+        }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #008f5a);
+            color: white; box-shadow: 0 4px 15px rgba(0, 168, 107, 0.3);
+        }
+        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 168, 107, 0.4); }
+        .btn-large { padding: 16px 36px; font-size: 16px; }
+
+        .mobile-menu-btn {
+            display: none; background: none; border: none; font-size: 24px;
+            color: var(--primary-dark); cursor: pointer; padding: 8px;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); z-index: 999;
+            flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+            opacity: 0; pointer-events: none; transition: var(--transition);
+        }
+        .mobile-nav.active { opacity: 1; pointer-events: all; }
+        .mobile-nav-close {
+            position: absolute; top: 24px; right: 24px; background: none; border: none;
+            font-size: 28px; color: var(--text-dark); cursor: pointer;
+        }
+        .mobile-nav-link { font-size: 20px; font-weight: 600; color: var(--text-dark); text-decoration: none; transition: var(--transition); }
+        .mobile-nav-link:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            position: relative; min-height: 700px; display: flex; align-items: center; overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-white) 50%, var(--accent-light) 100%);
+        }
+        .hero-bg-pattern {
+            position: absolute; inset: 0; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-container {
+            max-width: 1200px; margin: 0 auto; padding: 80px 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: white; padding: 8px 16px; border-radius: 50px;
+            font-size: 13px; font-weight: 600; color: var(--primary);
+            box-shadow: var(--shadow-sm); margin-bottom: 24px;
+        }
+        .hero-badge i { color: var(--accent); }
+        .hero-title { font-size: 52px; font-weight: 800; line-height: 1.15; color: var(--text-dark); margin-bottom: 20px; }
+        .hero-title span { color: var(--primary); position: relative; }
+        .hero-title span::after {
+            content: ''; position: absolute; bottom: 4px; left: 0; width: 100%; height: 12px;
+            background: rgba(26, 95, 180, 0.1); border-radius: 4px; z-index: -1;
+        }
+        .hero-subtitle { font-size: 18px; color: var(--text-medium); margin-bottom: 32px; max-width: 500px; line-height: 1.7; }
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-stats {
+            display: flex; gap: 40px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border);
+        }
+        .hero-stat { display: flex; flex-direction: column; }
+        .hero-stat-number { font-size: 32px; font-weight: 800; color: var(--primary); line-height: 1; }
+        .hero-stat-label { font-size: 13px; color: var(--text-light); margin-top: 4px; font-weight: 500; }
+
+        .hero-image-wrapper { position: relative; }
+        .hero-image {
+            width: 100%; max-width: 500px; aspect-ratio: 1; border-radius: var(--radius-lg);
+            object-fit: cover; box-shadow: var(--shadow-lg); position: relative; z-index: 2;
+        }
+        .hero-image-bg {
+            position: absolute; top: 30px; right: -30px; width: 100%; max-width: 500px;
+            aspect-ratio: 1; border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            z-index: 1; opacity: 0.15;
+        }
+        .hero-float-card {
+            position: absolute; background: white; padding: 16px 20px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md); z-index: 3; display: flex; align-items: center; gap: 12px;
+            animation: float 4s ease-in-out infinite;
+        }
+        .hero-float-card.card-1 { top: 20px; right: -20px; animation-delay: 0s; }
+        .hero-float-card.card-2 { bottom: 40px; left: -30px; animation-delay: 2s; }
+        .hero-float-icon {
+            width: 40px; height: 40px; border-radius: 50%; background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            font-size: 16px; flex-shrink: 0;
+        }
+        .hero-float-text { font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.3; }
+        .hero-float-text small { display: block; font-size: 11px; color: var(--text-light); font-weight: 400; margin-top: 2px; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* Sections */
+        .section { padding: 100px 0; }
+        .section-alt { background: var(--bg-light); }
+        .section-warm { background: var(--bg-warm); }
+        .section-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--primary-light); color: var(--primary); padding: 6px 16px;
+            border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 16px;
+        }
+        .section-title { font-size: 40px; font-weight: 800; color: var(--text-dark); margin-bottom: 16px; line-height: 1.2; }
+        .section-desc { font-size: 17px; color: var(--text-medium); line-height: 1.7; }
+
+        /* Doctor Cards */
+        .doctors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .doctor-card {
+            background: white; border-radius: var(--radius-lg); overflow: hidden;
+            box-shadow: var(--shadow-md); transition: var(--transition); display: flex; flex-direction: column;
+        }
+        .doctor-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .doctor-card-header { padding: 40px; text-align: center; position: relative; overflow: hidden; }
+        .doctor-card-header.skin { background: linear-gradient(135deg, var(--primary-light), #d6e4f7); }
+        .doctor-card-header.child { background: linear-gradient(135deg, var(--accent-light), #d0f0e4); }
+        .doctor-avatar {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 4px solid white; box-shadow: var(--shadow-md); margin: 0 auto 16px; background: white;
+        }
+        .doctor-name { font-size: 24px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .doctor-title { font-size: 14px; color: var(--primary); font-weight: 600; }
+        .doctor-card-body { padding: 32px 40px; flex: 1; display: flex; flex-direction: column; }
+        .doctor-bio { font-size: 15px; color: var(--text-medium); line-height: 1.7; margin-bottom: 24px; }
+        .doctor-credentials { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .credential-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--text-medium); }
+        .credential-item i { color: var(--primary); margin-top: 3px; font-size: 14px; width: 16px; text-align: center; }
+        .doctor-card-footer { margin-top: auto; display: flex; gap: 12px; }
+        .doctor-card-footer .btn { flex: 1; justify-content: center; padding: 12px 20px; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .service-card {
+            background: white; border-radius: var(--radius-md); padding: 40px 32px;
+            box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0); transform-origin: left; transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon {
+            width: 60px; height: 60px; border-radius: var(--radius-sm); background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center; color: var(--primary);
+            font-size: 24px; margin-bottom: 24px; transition: var(--transition);
+        }
+        .service-card:hover .service-icon { background: var(--primary); color: white; transform: scale(1.1); }
+        .service-title { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; }
+        .service-desc { font-size: 14px; color: var(--text-medium); line-height: 1.7; }
+
+        /* Testimonials */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card {
+            background: white; border-radius: var(--radius-md); padding: 32px;
+            box-shadow: var(--shadow-sm); transition: var(--transition); position: relative;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .testimonial-quote { font-size: 48px; color: var(--primary); opacity: 0.2; line-height: 1; margin-bottom: 8px; }
+        .testimonial-text { font-size: 15px; color: var(--text-medium); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-weight: 700; font-size: 16px; flex-shrink: 0;
+        }
+        .testimonial-info h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+        .testimonial-info p { font-size: 13px; color: var(--text-light); }
+        .testimonial-rating { display: flex; gap: 2px; margin-bottom: 16px; }
+        .testimonial-rating i { color: #f59e0b; font-size: 14px; }
+
+        /* Appointment */
+        .appointment-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            position: relative; overflow: hidden;
+        }
+        .appointment-section::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .appointment-container {
+            max-width: 1200px; margin: 0 auto; padding: 80px 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .appointment-left { color: white; }
+        .appointment-left .section-tag { background: rgba(255,255,255,0.15); color: white; }
+        .appointment-left .section-title { color: white; }
+        .appointment-left .section-desc { color: rgba(255,255,255,0.85); }
+        .appointment-features { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+        .appointment-feature { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); font-size: 15px; }
+        .appointment-feature i {
+            width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0;
+        }
+        .appointment-form-wrapper {
+            background: white; border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg);
+        }
+        .form-title { font-size: 24px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+        .form-subtitle { font-size: 14px; color: var(--text-light); margin-bottom: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: var(--radius-sm);
+            font-family: inherit; font-size: 14px; color: var(--text-dark); transition: var(--transition); background: var(--bg-light);
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-light);
+        }
+        .form-textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-submit { width: 100%; margin-top: 8px; }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-info-card {
+            background: white; border-radius: var(--radius-md); padding: 32px;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 24px; transition: var(--transition);
+        }
+        .contact-info-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .contact-info-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .contact-info-icon {
+            width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--primary-light);
+            display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 20px; flex-shrink: 0;
+        }
+        .contact-info-title { font-size: 18px; font-weight: 700; color: var(--text-dark); }
+        .contact-info-text { font-size: 15px; color: var(--text-medium); line-height: 1.7; }
+        .contact-info-text a { color: var(--primary); text-decoration: none; font-weight: 500; transition: var(--transition); }
+        .contact-info-text a:hover { color: var(--primary-dark); text-decoration: underline; }
+        .map-wrapper {
+            border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); height: 100%; min-height: 400px;
+        }
+        .map-wrapper iframe { width: 100%; height: 100%; min-height: 400px; border: none; filter: grayscale(0.1); }
+
+        /* Footer */
+        .footer { background: var(--text-dark); color: white; padding: 60px 0 0; }
+        .footer-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 20px;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+        }
+        .footer-brand .logo-title { color: white; font-size: 20px; }
+        .footer-brand .logo-subtitle { color: rgba(255,255,255,0.6); }
+        .footer-desc { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-top: 16px; max-width: 300px; }
+        .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+        .footer-social-link {
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center; color: white;
+            text-decoration: none; transition: var(--transition);
+        }
+        .footer-social-link:hover { background: var(--primary); transform: translateY(-3px); }
+        .footer-title { font-size: 16px; font-weight: 700; color: white; margin-bottom: 20px; }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-link {
+            color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px;
+            transition: var(--transition); display: flex; align-items: center; gap: 8px;
+        }
+        .footer-link:hover { color: white; padding-left: 4px; }
+        .footer-link i { font-size: 10px; opacity: 0.5; }
+        .footer-bottom {
+            margin-top: 60px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center; font-size: 13px; color: rgba(255,255,255,0.5);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: linear-gradient(135deg, #25d366, #128c7e); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-size: 28px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 1000;
+            text-decoration: none; transition: var(--transition); animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) translateY(-4px); box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5); }
+        @keyframes pulse { 0%,100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); } 50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6); } }
+
+        /* Animations */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-title { font-size: 40px; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-cta { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-image-wrapper { display: none; }
+            .doctors-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .appointment-container { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-desktop { display: none; }
+            .mobile-menu-btn { display: block; }
+            .mobile-nav { display: flex; }
+            .hero-title { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr; gap: 32px; }
+            .top-bar-container { justify-content: center; }
+            .top-bar-left { justify-content: center; width: 100%; }
+            .top-bar-right { display: none; }
+            .doctor-card { flex-direction: column; }
+            .doctor-card-header { padding: 30px 20px; }
+            .doctor-card-body { padding: 24px 20px; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 28px; }
+            .hero-stats { flex-direction: column; gap: 20px; align-items: center; }
+            .btn-large { padding: 14px 24px; font-size: 14px; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 24px; bottom: 20px; right: 20px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-left">
+                <div class="top-bar-item"><i class="fas fa-phone-alt"></i><span>+91 98765 43210</span></div>
+                <div class="top-bar-item"><i class="fas fa-envelope"></i><span>info@choudharynirankariclinic.com</span></div>
+                <div class="top-bar-item"><i class="fas fa-clock"></i><span>Mon-Sat: 9:00 AM - 8:00 PM</span></div>
+            </div>
+            <div class="top-bar-right">
+                <a href="#" class="top-bar-social"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="top-bar-social"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="top-bar-social"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="top-bar-social"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+                <div class="logo-text">
+                    <span class="logo-title">Choudhary & Nirankari</span>
+                    <span class="logo-subtitle">Skin & Child Care Clinic</span>
+                </div>
+            </a>
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#doctors" class="nav-link">About Doctors</a>
+                <a href="#skin-treatments" class="nav-link">Skin Treatments</a>
+                <a href="#child-care" class="nav-link">Child Care</a>
+                <a href="#appointment" class="nav-link">Book Appointment</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#appointment" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Book Now</a>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+        <a href="#home" class="mobile-nav-link" onclick="toggleMobileNav()">Home</a>
+        <a href="#doctors" class="mobile-nav-link" onclick="toggleMobileNav()">About Doctors</a>
+        <a href="#skin-treatments" class="mobile-nav-link" onclick="toggleMobileNav()">Skin Treatments</a>
+        <a href="#child-care" class="mobile-nav-link" onclick="toggleMobileNav()">Child Care</a>
+        <a href="#appointment" class="mobile-nav-link" onclick="toggleMobileNav()">Book Appointment</a>
+        <a href="#contact" class="mobile-nav-link" onclick="toggleMobileNav()">Contact</a>
+        <a href="#appointment" class="btn btn-primary" onclick="toggleMobileNav()"><i class="fas fa-calendar-check"></i>Book Appointment</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-certificate"></i>Trusted by 10,000+ Patients in Saharanpur</div>
+                <h1 class="hero-title">Expert <span>Skin</span> & <span>Child Care</span> You Can Trust</h1>
+                <p class="hero-subtitle">Experience world-class dermatology and pediatric care under one roof. Dr. Ranju Choudhary and Dr. Ravikant Nirankari bring decades of expertise to serve your family's health needs.</p>
+                <div class="hero-cta">
+                    <a href="#appointment" class="btn btn-primary btn-large"><i class="fas fa-calendar-check"></i>Book Appointment</a>
+                    <a href="#doctors" class="btn btn-outline btn-large"><i class="fas fa-user-md"></i>Meet Our Doctors</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><span class="hero-stat-number">15+</span><span class="hero-stat-label">Years Experience</span></div>
+                    <div class="hero-stat"><span class="hero-stat-number">10K+</span><span class="hero-stat-label">Happy Patients</span></div>
+                    <div class="hero-stat"><span class="hero-stat-number">98%</span><span class="hero-stat-label">Success Rate</span></div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-bg"></div>
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&h=600&fit=crop&crop=center" alt="Modern Medical Clinic" class="hero-image">
+                <div class="hero-float-card card-1">
+                    <div class="hero-float-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="hero-float-text">NABH Certified<small>Quality Standards</small></div>
+                </div>
+                <div class="hero-float-card card-2">
+                    <div class="hero-float-icon"><i class="fas fa-award"></i></div>
+                    <div class="hero-float-text">Award Winning<small>Best Clinic 2023</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Doctors Section -->
+    <section class="section section-alt" id="doctors">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag"><i class="fas fa-user-md"></i>Our Specialists</div>
+                <h2 class="section-title">Meet Our Expert Doctors</h2>
+                <p class="section-desc">Two distinguished medical professionals dedicated to providing compassionate, evidence-based care for your skin and children's health needs.</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card fade-in">
+                    <div class="doctor-card-header skin">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=300&fit=crop&crop=face" alt="Dr. Ranju Choudhary" class="doctor-avatar">
+                        <h3 class="doctor-name">Dr. Ranju Choudhary</h3>
+                        <p class="doctor-title">MBBS, MD (Dermatology) | Skin Specialist</p>
+                    </div>
+                    <div class="doctor-card-body">
+                        <p class="doctor-bio">Dr. Ranju Choudhary is a renowned dermatologist with over 15 years of experience in treating complex skin conditions. She specializes in cosmetic dermatology, laser treatments, and pediatric dermatology with a patient-first approach.</p>
+                        <div class="doctor-credentials">
+                            <div class="credential-item"><i class="fas fa-graduation-cap"></i><span>MD Dermatology from AIIMS New Delhi</span></div>
+                            <div class="credential-item"><i class="fas fa-certificate"></i><span>Fellowship in Cosmetic Dermatology, USA</span></div>
+                            <div class="credential-item"><i class="fas fa-hospital"></i><span>Former Consultant at Max Hospital, Delhi</span></div>
+                            <div class="credential-item"><i class="fas fa-star"></i><span>Member of Indian Association of Dermatologists</span></div>
+                        </div>
+                        <div class="doctor-card-footer">
+                            <a href="#appointment" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Book Now</a>
+                            <a href="#skin-treatments" class="btn btn-outline"><i class="fas fa-list"></i>Services</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card fade-in">
+                    <div class="doctor-card-header child">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop&crop=face" alt="Dr. Ravikant Nirankari" class="doctor-avatar">
+                        <h3 class="doctor-name">Dr. Ravikant Nirankari</h3>
+                        <p class="doctor-title">MBBS, MD (Pediatrics) | Child Specialist</p>
+                    </div>
+                    <div class="doctor-card-body">
+                        <p class="doctor-bio">Dr. Ravikant Nirankari is a dedicated pediatrician with 12+ years of experience in child healthcare. He is known for his gentle approach with children and expertise in neonatal care, growth monitoring, and pediatric nutrition.</p>
+                        <div class="doctor-credentials">
+                            <div class="credential-item"><i class="fas fa-graduation-cap"></i><span>MD Pediatrics from PGIMER Chandigarh</span></div>
+                            <div class="credential-item"><i class="fas fa-certificate"></i><span>Neonatal Resuscitation Program Certified</span></div>
+                            <div class="credential-item"><i class="fas fa-hospital"></i><span>Former Senior Resident at AIIMS</span></div>
+                            <div class="credential-item"><i class="fas fa-star"></i><span>Member of Indian Academy of Pediatrics</span></div>
+                        </div>
+                        <div class="doctor-card-footer">
+                            <a href="#appointment" class="btn btn-accent"><i class="fas fa-calendar-check"></i>Book Now</a>
+                            <a href="#child-care" class="btn btn-outline"><i class="fas fa-list"></i>Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skin Treatments Section -->
+    <section class="section" id="skin-treatments">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag"><i class="fas fa-spa"></i>Skin Treatments</div>
+                <h2 class="section-title">Advanced Skin Care Solutions</h2>
+                <p class="section-desc">From medical dermatology to advanced cosmetic procedures, we offer comprehensive skin care treatments using the latest technology and techniques.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-sun"></i></div>
+                    <h3 class="service-title">Acne & Scar Treatment</h3>
+                    <p class="service-desc">Advanced acne management with chemical peels, laser therapy, and personalized skincare regimens for clear, healthy skin.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-magic"></i></div>
+                    <h3 class="service-title">Laser Hair Removal</h3>
+                    <p class="service-desc">Permanent hair reduction using FDA-approved laser technology. Safe, effective, and suitable for all skin types.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <h3 class="service-title">Anti-Aging Treatments</h3>
+                    <p class="service-desc">Botox, fillers, PRP therapy, and skin tightening procedures to restore youthful appearance naturally.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                    <h3 class="service-title">Eczema & Psoriasis</h3>
+                    <p class="service-desc">Comprehensive management of chronic skin conditions with biologics, phototherapy, and topical treatments.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <h3 class="service-title">Skin Cancer Screening</h3>
+                    <p class="service-desc">Early detection and treatment of skin cancers with dermoscopy, biopsy, and surgical excision services.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
+                    <h3 class="service-title">Pigmentation Treatment</h3>
+                    <p class="service-desc">Treatment for melasma, dark spots, and uneven skin tone using advanced lasers and depigmenting agents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Child Care Services Section -->
+    <section class="section section-alt" id="child-care">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag"><i class="fas fa-baby"></i>Child Care Services</div>
+                <h2 class="section-title">Comprehensive Pediatric Care</h2>
+                <p class="section-desc">From newborns to adolescents, we provide complete healthcare services ensuring your child's optimal growth, development, and well-being.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-baby-carriage"></i></div>
+                    <h3 class="service-title">Newborn Care</h3>
+                    <p class="service-desc">Complete neonatal care including jaundice management, feeding support, vaccination, and growth monitoring.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-syringe"></i></div>
+                    <h3 class="service-title">Vaccination</h3>
+                    <p class="service-desc">Full immunization schedule as per IAP guidelines. All vaccines available including optional vaccines.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="service-title">Growth & Development</h3>
+                    <p class="service-desc">Regular growth charting, developmental screening, and early intervention for developmental delays.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-lungs"></i></div>
+                    <h3 class="service-title">Respiratory Care</h3>
+                    <p class="service-desc">Treatment for asthma, allergies, recurrent cough, and nebulization services available on-site.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-utensils"></i></div>
+                    <h3 class="service-title">Nutrition Counseling</h3>
+                    <p class="service-desc">Personalized diet plans for underweight, overweight, and picky eaters. Lactation consultation available.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon" style="background: var(--accent-light); color: var(--accent);"><i class="fas fa-thermometer-half"></i></div>
+                    <h3 class="service-title">Fever & Infection</h3>
+                    <p class="service-desc">Rapid diagnosis and treatment of fevers, viral infections, and bacterial conditions with on-site lab support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section section-warm">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag"><i class="fas fa-heart"></i>Testimonials</div>
+                <h2 class="section-title">What Our Patients Say</h2>
+                <p class="section-desc">Real stories from real patients who trusted us with their family's health.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Dr. Ranju treated my persistent acne problem that no other doctor could solve. Her personalized approach and follow-up care made all the difference. My skin has never looked better!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">PS</div>
+                        <div class="testimonial-info"><h4>Priya Sharma</h4><p>Acne Treatment Patient</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Dr. Ravikant is incredibly patient with children. My son was terrified of doctors, but he made him so comfortable. The vaccination process was smooth and the clinic staff is very caring.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AK</div>
+                        <div class="testimonial-info"><h4>Anita Kumar</h4><p>Mother of 3-year-old</p></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I underwent laser hair removal here and the results are amazing. The clinic is very hygienic, modern equipment, and the staff explains everything clearly. Highly recommend for all skin treatments.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RG</div>
+                        <div class="testimonial-info"><h4>Ritu Gupta</h4><p>Laser Treatment Patient</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment-section" id="appointment">
+        <div class="appointment-container">
+            <div class="appointment-left fade-in">
+                <div class="section-tag"><i class="fas fa-calendar-alt"></i>Book Appointment</div>
+                <h2 class="section-title">Schedule Your Visit Today</h2>
+                <p class="section-desc">Booking an appointment is quick and easy. Fill out the form and our team will confirm your slot within 30 minutes. Walk-ins also welcome.</p>
+                <div class="appointment-features">
+                    <div class="appointment-feature"><i class="fas fa-check"></i><span>Same-day appointments available</span></div>
+                    <div class="appointment-feature"><i class="fas fa-check"></i><span>Minimal waiting time guaranteed</span></div>
+                    <div class="appointment-feature"><i class="fas fa-check"></i><span>Online payment & insurance accepted</span></div>
+                    <div class="appointment-feature"><i class="fas fa-check"></i><span>Reminder calls before appointment</span></div>
+                </div>
+            </div>
+            <div class="appointment-form-wrapper fade-in">
+                <h3 class="form-title">Book an Appointment</h3>
+                <p class="form-subtitle">Fill in your details and we will get back to you shortly</p>
+                <form id="appointmentForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Select Doctor *</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a doctor</option>
+                                <option value="ranju">Dr. Ranju Choudhary (Skin)</option>
+                                <option value="ravikant">Dr. Ravikant Nirankari (Child)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date *</label>
+                            <input type="date" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Time *</label>
+                            <select class="form-select" required>
+                                <option value="">Select time</option>
+                                <option value="morning">Morning (9 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                                <option value="evening">Evening (4 PM - 8 PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason for Visit / Symptoms</label>
+                        <textarea class="form-textarea" placeholder="Briefly describe your concern..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit"><i class="fas fa-paper-plane"></i>Confirm Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag"><i class="fas fa-map-marker-alt"></i>Contact Us</div>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-desc">Visit our clinic in Saharanpur or reach out to us through any of the channels below. We are here to help you with all your healthcare needs.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-info-card fade-in">
+                        <div class="contact-info-header">
+                            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <h3 class="contact-info-title">Clinic Address</h3>
+                        </div>
+                        <div class="contact-info-text">123 Medical Complex, Near Railway Station,<br>Saharanpur, Uttar Pradesh - 247001<br>India</div>
+                    </div>
+                    <div class="contact-info-card fade-in">
+                        <div class="contact-info-header">
+                            <div class="contact-info-icon"><i class="fas fa-phone-alt"></i></div>
+                            <h3 class="contact-info-title">Phone & WhatsApp</h3>
+                        </div>
+                        <div class="contact-info-text">
+                            <a href="tel:+919876543210">+91 98765 43210</a> (Dr. Ranju)<br>
+                            <a href="tel:+919876543211">+91 98765 43211</a> (Dr. Ravikant)<br>
+                            <a href="https://wa.me/919876543210">WhatsApp: +91 98765 43210</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card fade-in">
+                        <div class="contact-info-header">
+                            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                            <h3 class="contact-info-title">Email</h3>
+                        </div>
+                        <div class="contact-info-text">
+                            <a href="mailto:info@choudharynirankariclinic.com">info@choudharynirankariclinic.com</a><br>
+                            <a href="mailto:dr.ranju@clinic.com">dr.ranju@clinic.com</a><br>
+                            <a href="mailto:dr.ravikant@clinic.com">dr.ravikant@clinic.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card fade-in">
+                        <div class="contact-info-header">
+                            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                            <h3 class="contact-info-title">Working Hours</h3>
+                        </div>
+                        <div class="contact-info-text">
+                            Monday - Saturday: 9:00 AM - 8:00 PM<br>
+                            Sunday: 10:00 AM - 2:00 PM (Emergency Only)<br>
+                            Emergency Services: 24/7 Available
+                        </div>
+                    </div>
+                </div>
+                <div class="map-wrapper fade-in">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13872.123456789012!2d77.5456!3d29.9678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDU4JzA0LjEiTiA3N8KwMzInNDQuMiJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+                    <div class="logo-text">
+                        <span class="logo-title">Choudhary & Nirankari</span>
+                        <span class="logo-subtitle">Skin & Child Care Clinic</span>
+                    </div>
+                </a>
+                <p class="footer-desc">Providing premium skin and pediatric care services in Saharanpur with a commitment to excellence, compassion, and patient satisfaction.</p>
+                <div class="footer-social">
+                    <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <div class="footer-links">
+                    <a href="#home" class="footer-link"><i class="fas fa-chevron-right"></i>Home</a>
+                    <a href="#doctors" class="footer-link"><i class="fas fa-chevron-right"></i>About Doctors</a>
+                    <a href="#skin-treatments" class="footer-link"><i class="fas fa-chevron-right"></i>Skin Treatments</a>
+                    <a href="#child-care" class="footer-link"><i class="fas fa-chevron-right"></i>Child Care</a>
+                    <a href="#appointment" class="footer-link"><i class="fas fa-chevron-right"></i>Book Appointment</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Services</h4>
+                <div class="footer-links">
+                    <a href="#skin-treatments" class="footer-link"><i class="fas fa-chevron-right"></i>Acne Treatment</a>
+                    <a href="#skin-treatments" class="footer-link"><i class="fas fa-chevron-right"></i>Laser Therapy</a>
+                    <a href="#child-care" class="footer-link"><i class="fas fa-chevron-right"></i>Pediatric Care</a>
+                    <a href="#child-care" class="footer-link"><i class="fas fa-chevron-right"></i>Vaccination</a>
+                    <a href="#skin-treatments" class="footer-link"><i class="fas fa-chevron-right"></i>Anti-Aging</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Contact</h4>
+                <div class="footer-links">
+                    <a href="tel:+919876543210" class="footer-link"><i class="fas fa-chevron-right"></i>+91 98765 43210</a>
+                    <a href="mailto:info@choudharynirankariclinic.com" class="footer-link"><i class="fas fa-chevron-right"></i>info@clinic.com</a>
+                    <a href="#contact" class="footer-link"><i class="fas fa-chevron-right"></i>Saharanpur, UP</a>
+                    <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i>Privacy Policy</a>
+                    <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i>Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright 2024 Dr Ranju Choudhary Skin Clinic & Dr Ravikant Nirankari Child Specialist Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile Navigation Toggle
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('mobileNav').classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation (Fade In)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Appointment Requested!';
+                btn.style.background = 'linear-gradient(135deg, #00a86b, #008f5a)';
+
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                    alert('Thank you! Your appointment request has been submitted. Our team will contact you within 30 minutes to confirm your slot.');
+                }, 2000);
+            }, 1500);
+        }
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
